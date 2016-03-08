@@ -3,18 +3,18 @@
 On this page you can find manual for using 'users' part of application interface
 
 ## Contents ##
-[[Overview|Overview]] 
-- [[Structure of table 'users'|Structure of table 'users']] 
-[[Methods|Methods]]:
-- [[GET /users|GET /users]]
-- [[GET /users/<login>|GET /users/<login>]]
-- [[POST /users|POST /users]]
-- [[PATCH /users/<login>|PATCH /users/<login>]]
-- [[DELETE /users/<login>|DELETE /users/<login>]]
+- [[Overview|users#overview]]
+    - [[Structure of table 'users'|users#structure-of-table-users]] 
+- [[Methods|users#ethods]]:
+    - [[GET /users|users#get-users]]
+    - [[GET /users/:login|users#get-users-login]]
+    - [[POST /users|users#post-users]]
+    - [[PATCH /users/:login|users#patch-users-login]]
+    - [[DELETE /users/:login|users#delete-users-login]]
 
-## Overview ##
+##Overview##
 This part of API is interacting with table 'users' in connected database. This table surprisingly stores information about connected Steam users and administrative accounts.
-### Structure of table 'users': ###
+###Structure of table 'users':###
 * user_login     -  varchar, max length is 64
 * user_password  -  char, fixed length 32, for MD5 hash. Field only for administrative accounts and miscellaneous tests
 * user_email     -  varchar, max length is 255
@@ -26,29 +26,29 @@ This part of API is interacting with table 'users' in connected database. This t
 
 ---
 
-## Methods ##
-### GET /users ###
-**Input**
-None
-**Output**
+##Methods##
+###GET /users###
+**Input**  
+None  
+**Output**  
 JSON array of records as objects
-### GET /users/<login> ###
-**Input**
-User's login (implicitly, in URL)
-**Output** 
+###GET /users/:login###
+**Input**  
+User's login (implicitly, in URL)  
+**Output**  
 None
-### POST /users ###
-**Input**
-JSON object in this pattern: `{"login: string, "email": string, "password": string, "wmid": wmid as integer}`
-**Output**
-Redirection to [[GET /users/<newlogin>|getuser]]
-### PATCH /users/<login> ###
-**Input** 
-User's login (implicitly, in URL), JSON object in this pattern: `{"email": string, "password": string, "hash": string, "last_ip": string, "last_login": mysql datetime as string, "wmid": wmid as integer}`. Each value is optional.
-**Output**
-Redirection to [[GET /users/<newlogin>|getuser]]
-### DELETE /users/<login> ###
-**Input**
-User's login (implicitly, in URL)
-**Output**
+###POST /users###
+**Input**  
+JSON object in this pattern: `{"login: string, "email": string, "password": string, "wmid": wmid as integer}`  
+**Output**  
+Redirection to [[GET /users/newlogin|users#get-users-login]]
+###PATCH /users/:login###
+**Input**  
+User's login (implicitly, in URL), JSON object in this pattern: `{"email": string, "password": string, "hash": string, "last_ip": string, "last_login": mysql datetime as string, "wmid": wmid as integer}`. Each value is optional.  
+**Output**  
+Redirection to [[GET /users/newlogin|users#get-users-login]]
+###DELETE /users/:login###
+**Input**  
+User's login (implicitly, in URL)  
+**Output**  
 None
