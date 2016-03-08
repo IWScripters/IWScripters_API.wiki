@@ -5,12 +5,12 @@ On this page you can find manual for using 'users' part of application interface
 ## Contents ##
 - [[Overview|users#overview]]
     - [[Structure of table 'users'|users#structure-of-table-users]] 
-- [[Methods|users#ethods]]:
+- [[Methods|users#methods]]:
     - [[GET /users|users#get-users]]
-    - [[GET /users/:login|users#get-users-login]]
+    - [[GET /users/:login|users#get-userslogin]]
     - [[POST /users|users#post-users]]
-    - [[PATCH /users/:login|users#patch-users-login]]
-    - [[DELETE /users/:login|users#delete-users-login]]
+    - [[PATCH /users/:login|users#patch-userslogin]]
+    - [[DELETE /users/:login|users#delete-userslogin]]
 
 ##Overview##
 This part of API is interacting with table 'users' in connected database. This table surprisingly stores information about connected Steam users and administrative accounts.
@@ -41,12 +41,12 @@ None
 **Input**  
 JSON object in this pattern: `{"login: string, "email": string, "password": string, "wmid": wmid as integer}`  
 **Output**  
-Redirection to [[GET /users/newlogin|users#get-users-login]]
+Redirection to [[GET /users/newlogin|users#get-userslogin]]
 ###PATCH /users/:login###
 **Input**  
 User's login (implicitly, in URL), JSON object in this pattern: `{"email": string, "password": string, "hash": string, "last_ip": string, "last_login": mysql datetime as string, "wmid": wmid as integer}`. Each value is optional.  
 **Output**  
-Redirection to [[GET /users/newlogin|users#get-users-login]]
+Redirection to [[GET /users/newlogin|users#get-userslogin]]
 ###DELETE /users/:login###
 **Input**  
 User's login (implicitly, in URL)  
