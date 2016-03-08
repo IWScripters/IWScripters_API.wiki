@@ -5,7 +5,7 @@ Here you can find information about implemented methods and how to use them
 
 ### Interface overview
 API is divided into 4 parts: 
-- [Users]
-- [Coupons]
-- [Items]
-- [History]
+- [[Users]]
+- [[Coupons]]
+- [[Items]]
+- [[History]]
