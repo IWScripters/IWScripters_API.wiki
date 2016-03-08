@@ -3,17 +3,18 @@
 On this page you can find manual for using 'users' part of application interface
 
 ## Contents ##
-[[Overview|about]]  
+[[Overview|Overview]] 
+- [[Structure of table 'users'|Structure of table 'users']] 
 [[Methods|Methods]]:
-- [[GET /users|getall]]
-- [[GET /users/:login|getuser]]
-- [[POST /users|new]]
-- [[PATCH /users/:login|edit]]
-- [[DELETE /users/:login|delete]]
+- [[GET /users|GET /users]]
+- [[GET /users/<login>|GET /users/<login>]]
+- [[POST /users|POST /users]]
+- [[PATCH /users/<login>|PATCH /users/<login>]]
+- [[DELETE /users/<login>|DELETE /users/<login>]]
 
-## Overview [about] ##
+## Overview ##
 This part of API is interacting with table 'users' in connected database. This table surprisingly stores information about connected Steam users and administrative accounts.
-### 'Users' structure: ###
+### Structure of table 'users': ###
 * user_login     -  varchar, max length is 64
 * user_password  -  char, fixed length 32, for MD5 hash. Field only for administrative accounts and miscellaneous tests
 * user_email     -  varchar, max length is 255
@@ -22,29 +23,31 @@ This part of API is interacting with table 'users' in connected database. This t
 * user_hash      -  char, fixed length 32, for authentication purposes
 * user_date_registered  -  MySQL datetime format (`Y-m-d H:i:s`) 
 * user_date_last_login  -  MySQL datetime format (`Y-m-d H:i:s`)
+
 ---
+
 ## Methods ##
-### GET /users [getall] ###
+### GET /users ###
 **Input**
 None
 **Output**
 JSON array of records as objects
-### GET /users/<login> [getuser] ###
+### GET /users/<login> ###
 **Input**
 User's login (implicitly, in URL)
 **Output** 
 None
-### POST /users [new] ###
+### POST /users ###
 **Input**
 JSON object in this pattern: `{"login: string, "email": string, "password": string, "wmid": wmid as integer}`
 **Output**
 Redirection to [[GET /users/<newlogin>|getuser]]
-### PATCH /users/<login> [edit] ###
+### PATCH /users/<login> ###
 **Input** 
 User's login (implicitly, in URL), JSON object in this pattern: `{"email": string, "password": string, "hash": string, "last_ip": string, "last_login": mysql datetime as string, "wmid": wmid as integer}`. Each value is optional.
 **Output**
 Redirection to [[GET /users/<newlogin>|getuser]]
-### DELETE /users/<login> [delete] ###
+### DELETE /users/<login> ###
 **Input**
 User's login (implicitly, in URL)
 **Output**
