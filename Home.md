@@ -1,10 +1,10 @@
-# Welcome to the IWScripters_API wiki!
-Here you can find information about implemented methods and how to use them  
+# IWScripters API - главная страница
+Тут вы можете найти информацию про реализованные в интерфейсе методы и их использование
 
-**Important warning:** *this software is in prototype version now and even light error might cause crash. So, please, double-verify user-entered data and use with caution. Also bugs and an different issues reports are welcome.*
+**Важное предупреждение**: *ПО сейчас в стадии тестирования и любая ошибка потенциально может привести к падению системы. Пожалуйста, уделите особое внимание валидации отправляемых данных. Отчеты об ошибках приветствуются*
 
-### Interface overview
-API is divided into 4 parts: 
+### Обзор интерфейса
+API условно разделен на 4 части: 
 - [[Users]]
 - [[Coupons]]
 - [[Items]]
