@@ -1,54 +1,53 @@
-# 'Users' API #
+# API - Пользователи #
 
-On this page you can find manual for using 'users' part of application interface
-
-## Contents ##
-- [[Overview|users#overview]]
-    - [[Structure of table 'users'|users#structure-of-table-users]] 
-- [[Methods|users#methods]]:
+## Содержание ##
+- [[Обзор|users#обзор]]
+    - [[Структура таблицы 'users'|users#структура]] 
+- [[Методы|users#methods]]:
     - [[GET /users|users#get-users]]
     - [[GET /users/:login|users#get-userslogin]]
     - [[POST /users|users#post-users]]
     - [[PATCH /users/:login|users#patch-userslogin]]
     - [[DELETE /users/:login|users#delete-userslogin]]
 
-##Overview##
-This part of API is interacting with table 'users' in connected database. This table surprisingly stores information about connected Steam users and administrative accounts.
-###Structure of table 'users':###
-* user_login     -  varchar, max length is 64
-* user_password  -  char, fixed length 32, for MD5 hash. Field only for administrative accounts and miscellaneous tests
-* user_email     -  varchar, max length is 255
-* user_wmid      -  bigint (8-byte integer)
-* user_last_ip   -  varchar, max length is 15. For IPv4 adresses or `localhost`/`::1`/`127.0.0.1` if localhost
-* user_hash      -  char, fixed length 32, for authentication purposes
-* user_date_registered  -  MySQL datetime format (`Y-m-d H:i:s`) 
-* user_date_last_login  -  MySQL datetime format (`Y-m-d H:i:s`)
+##Обзор##
+Эта часть интерфейса взаимодействует с таблицей пользователей, в которой хранится информация про пользователей и аккаунты администрации
+
+###Структура:###
+* user_login     -  varchar, макс. длина - 64
+* user_password  -  char, макс. длина - 32, поле только для аккаунтов администрации и тестов
+* user_email     -  varchar, макс. длина - 255
+* user_wmid      -  bigint (8-ми байтный integer)
+* user_last_ip   -  varchar, макс. длина - 15.  Для IPv4 адресов или `localhost`/`::1`/`127.0.0.1` если локальный доступ
+* user_hash      -  char, длина - 32, для аутентификации
+* user_date_registered  -  в формате MySQL datetime (`Y-m-d H:i:s`) 
+* user_date_last_login  -  в формате MySQL datetime (`Y-m-d H:i:s`)
 
 ---
 
-##Methods##
+##Методы##
 ###GET /users###
 **Input**  
-None  
+Нет  
 **Output**  
-JSON array of records as objects
+JSON масив записей в виде объектов [{...},{...}...{...}]
 ###GET /users/:login###
 **Input**  
-User's login (implicitly, in URL)  
+Логин пользователя (неявно, в адресе)  
 **Output**  
-None
+Нет
 ###POST /users###
 **Input**  
-JSON object in this pattern: `{"login: string, "email": string, "password": string, "wmid": wmid as integer}`  
+JSON объект вида `{"login: string, "email": string, "password": string, "wmid": wmid as integer}`  
 **Output**  
-Redirection to [[GET /users/newlogin|users#get-userslogin]]
+Переадресация на [[GET /users/newlogin|users#get-userslogin]]
 ###PATCH /users/:login###
 **Input**  
-User's login (implicitly, in URL), JSON object in this pattern: `{"email": string, "password": string, "hash": string, "last_ip": string, "last_login": mysql datetime as string, "wmid": wmid as integer}`. Each value is optional.  
+Логин пользователя (неявно, в адресе), JSON объект вида `{"email": string, "password": string, "hash": string, "last_ip": string, "last_login": mysql datetime as string, "wmid": wmid as integer}`. Каждое значение не обязательно, но хотя бы  одно должно быть.  
 **Output**  
-Redirection to [[GET /users/newlogin|users#get-userslogin]]
+Переадресация на [[GET /users/newlogin|users#get-userslogin]]
 ###DELETE /users/:login###
 **Input**  
-User's login (implicitly, in URL)  
+Логин пользователя (неявно, в адресе)   
 **Output**  
-None
+Нет  
